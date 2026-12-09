@@ -53,7 +53,7 @@ document.getElementById("searchCategory").addEventListener("change",renderAll);
 document.getElementById("searchButton").addEventListener("click",()=>{document.getElementById("featured").scrollIntoView({behavior:"smooth"});renderAll()});
 document.querySelectorAll("[data-jump-filter]").forEach(a=>a.addEventListener("click",()=>{activeFilter=a.dataset.jumpFilter;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));renderAll()}));
 
-function addToCart(id,size=""){const p=getProduct(id);if(!p)return;const item=cart.find(x=>x.id===p.id && x.size===size);if(item)item.qty++;else cart.push({...p,qty:1});updateCart();openCart()}
+function addToCart(id,size=""){const p=getProduct(id);if(!p)return;const item=cart.find(x=>x.id===p.id && x.size===size);if(item){item.qty++;}else{cart.push({...p,size,qty:1});}updateCart();openCart();}
 function getCartSubtotal(){return cart.reduce((sum,p)=>sum+p.price*p.qty,0)}
 function getDeliveryCharge(){const area=document.getElementById("deliveryArea")?.value||"";return area==="inside"?80:area==="outside"?130:0}
 function updateCartTotals(){
@@ -106,38 +106,8 @@ function showProduct(id){
    ${imgs.length>1?`<button class="gallery-arrow gallery-prev" type="button" data-gallery-step="-1" aria-label="Previous photo">‹</button><button class="gallery-arrow gallery-next" type="button" data-gallery-step="1" aria-label="Next photo">›</button><span class="gallery-count" id="customerGalleryCount">1 / ${imgs.length}</span>`:""}
    <div class="gallery-thumbs">${imgs.map((url,i)=>`<button type="button" class="gallery-thumb ${i===0?'active':''}" data-gallery-index="${i}" aria-label="Show photo ${i+1}"><img src="${url}" alt=""></button>`).join("")}</div>
  </div>
- <div class="modal-details"><span class="eyebrow">${p.category} · ${imgs.length} photo${imgs.length===1?'':'s'}</span><h2>${p.name}</h2><p>${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span><span class="old-price">${money(p.oldPrice)}</span><span class="discount" style="position:static">-${p.discount}%</span></div><p style="margin-top:18px">Sample demo listing. Product availability, specifications and final price should be confirmed before purchase.</p>
- 
- ${p.category==="Clothing" ? `
-
-<div class="size-section">
-
-<div class="size-title">
-Choose Size
-</div>
-
-<div class="size-options">
-
-${(p.sizes||[]).map(size=>`
-
-<button
-type="button"
-class="size-btn"
-data-size="${size}">
-
-${size}
-
-</button>
-
-`).join("")}
-
-</div>
-
-</div>
-
-` : ""}
-
-<button class="btn btn-primary" style="width:100%;margin-top:15px" data-add="${p.id}" id="modalAdd">＋ Add to cart</button></div>`;
+ <div class="modal-details"><span class="eyebrow">${p.category} · ${imgs.length} photo${imgs.length===1?'':'s'}</span><h2>${p.name}</h2><p>${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span><span class="old-price">${money(p.oldPrice)}</span><span class="discount" style="position:static">-${p.discount}%</span></div><p style="margin-top:18px">Sample demo listing. Product availability, specifications and final price should be confirmed before purchase.</p>${p.category==="Clothing" ? `<div class="size-section"><div class="size-title">Choose Size</div>
+<div class="size-options">${(p.sizes || []).map(size => `<buttontype="button"class="size-btn"data-size="${size}">${size}</button>`).join("")}</div></div>` : ""}<button class="btn btn-primary" style="width:100%;margin-top:15px" data-add="${p.id}" id="modalAdd">＋ Add to cart</button></div>`;
  document.getElementById("productModal").classList.add("show");document.body.style.overflow="hidden";
 }
 function setCustomerGallery(index){
