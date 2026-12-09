@@ -1,6 +1,14 @@
 const WHATSAPP_NUMBER = "8801741532414";
 const products = [
 {id:1,name:"Amave Brand Article-Unstitched Replica",category:"Clothing",price:5520,oldPrice:6000,discount:8,desc:"A comfortable with an easy flattering fit.",image:"https://via.placeholder.com/640x640/F5E3D8/553A2C?text=Unstitched+Replica",flash:true,new:true},
+{
+id:1,
+name:"Amave Brand Article-Unstitched Replica",
+category:"Clothing",
+sizes:["36","38","40","42","44","46"],
+price:5520,
+...
+}  
 {id:2,name:"Everyday Casual T-Shirt",category:"Clothing",price:450,oldPrice:600,discount:25,desc:"Soft-touch casual tee for relaxed everyday styling.",image:"https://via.placeholder.com/640x640/E6EAF0/39465A?text=Casual+T-Shirt",flash:true,new:false},
 {id:3,name:"Women's Elegant Handbag",category:"Clothing",price:1290,oldPrice:1690,discount:24,desc:"A versatile handbag designed to complement daily outfits.",image:"https://via.placeholder.com/640x640/EADFD6/614B3E?text=Elegant+Handbag",flash:false,new:true},
 {id:4,name:"Comfort Fit Sneakers",category:"Clothing",price:1550,oldPrice:1990,discount:22,desc:"Everyday sneakers with a clean look and comfortable feel.",image:"https://via.placeholder.com/640x640/E9ECEF/3B4650?text=Comfort+Sneakers",flash:true,new:true},
@@ -27,6 +35,7 @@ products.forEach(product => {
 });
 
 let cart = [];
+let selectedProductSize = "";
 let activeFilter = "all";
 const money = n => "৳" + Number(n).toLocaleString("en-BD");
 const getProduct = id => products.find(p=>p.id===Number(id));
@@ -52,7 +61,7 @@ document.getElementById("searchCategory").addEventListener("change",renderAll);
 document.getElementById("searchButton").addEventListener("click",()=>{document.getElementById("featured").scrollIntoView({behavior:"smooth"});renderAll()});
 document.querySelectorAll("[data-jump-filter]").forEach(a=>a.addEventListener("click",()=>{activeFilter=a.dataset.jumpFilter;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("active",x.dataset.filter===activeFilter));renderAll()}));
 
-function addToCart(id){const p=getProduct(id);if(!p)return;const item=cart.find(x=>x.id===p.id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart();openCart()}
+function addToCart(id,size=""){const p=getProduct(id);if(!p)return;const item=cart.find(x=>x.id===p.id && x.size===size);if(item)item.qty++;else cart.push({...p,qty:1});updateCart();openCart()}
 function getCartSubtotal(){return cart.reduce((sum,p)=>sum+p.price*p.qty,0)}
 function getDeliveryCharge(){const area=document.getElementById("deliveryArea")?.value||"";return area==="inside"?80:area==="outside"?130:0}
 function updateCartTotals(){
@@ -70,7 +79,20 @@ function updateCart(){
  document.getElementById("cartCount").textContent=cart.reduce((s,p)=>s+p.qty,0);
  const el=document.getElementById("cartItems");
  if(!cart.length){el.innerHTML='<div class="empty-cart"><div>🛒</div><strong>Your cart is empty</strong><p>Add something lovely to get started.</p></div>';updateCartTotals();return}
- el.innerHTML=cart.map(p=>`<div class="cart-item"><img src="${p.image}" alt=""><div><h4>${p.name}</h4><small>${money(p.price)} each</small><div class="qty"><button data-qty="${p.id}" data-change="-1" aria-label="Decrease quantity">−</button><b>${p.qty}</b><button data-qty="${p.id}" data-change="1" aria-label="Increase quantity">＋</button></div></div><button class="remove" data-remove="${p.id}" aria-label="Remove ${p.name}">×</button></div>`).join("");
+ el.innerHTML=cart.map(p=>`<div class="cart-item"><img src="${p.image}" alt=""><div><h4>${p.name}</h4>
+ 
+ ${p.size ?
+
+`<div style="
+font-size:12px;
+margin:4px 0;
+font-weight:600;
+color:#666;">
+Size: ${p.size}
+</div>`
+
+: ""}
+ <small>${money(p.price)} each</small><div class="qty"><button data-qty="${p.id}" data-change="-1" aria-label="Decrease quantity">−</button><b>${p.qty}</b><button data-qty="${p.id}" data-change="1" aria-label="Increase quantity">＋</button></div></div><button class="remove" data-remove="${p.id}" aria-label="Remove ${p.name}">×</button></div>`).join("");
  updateCartTotals();
 }
 document.getElementById("deliveryArea")?.addEventListener("change",updateCartTotals);
@@ -92,7 +114,38 @@ function showProduct(id){
    ${imgs.length>1?`<button class="gallery-arrow gallery-prev" type="button" data-gallery-step="-1" aria-label="Previous photo">‹</button><button class="gallery-arrow gallery-next" type="button" data-gallery-step="1" aria-label="Next photo">›</button><span class="gallery-count" id="customerGalleryCount">1 / ${imgs.length}</span>`:""}
    <div class="gallery-thumbs">${imgs.map((url,i)=>`<button type="button" class="gallery-thumb ${i===0?'active':''}" data-gallery-index="${i}" aria-label="Show photo ${i+1}"><img src="${url}" alt=""></button>`).join("")}</div>
  </div>
- <div class="modal-details"><span class="eyebrow">${p.category} · ${imgs.length} photo${imgs.length===1?'':'s'}</span><h2>${p.name}</h2><p>${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span><span class="old-price">${money(p.oldPrice)}</span><span class="discount" style="position:static">-${p.discount}%</span></div><p style="margin-top:18px">Sample demo listing. Product availability, specifications and final price should be confirmed before purchase.</p><button class="btn btn-primary" style="width:100%;margin-top:15px" data-add="${p.id}" id="modalAdd">＋ Add to cart</button></div>`;
+ <div class="modal-details"><span class="eyebrow">${p.category} · ${imgs.length} photo${imgs.length===1?'':'s'}</span><h2>${p.name}</h2><p>${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span><span class="old-price">${money(p.oldPrice)}</span><span class="discount" style="position:static">-${p.discount}%</span></div><p style="margin-top:18px">Sample demo listing. Product availability, specifications and final price should be confirmed before purchase.</p>
+ 
+ ${p.category==="Clothing" ? `
+
+<div class="size-section">
+
+<div class="size-title">
+Choose Size
+</div>
+
+<div class="size-options">
+
+${(p.sizes||[]).map(size=>`
+
+<button
+type="button"
+class="size-btn"
+data-size="${size}">
+
+${size}
+
+</button>
+
+`).join("")}
+
+</div>
+
+</div>
+
+` : ""}
+
+<button class="btn btn-primary" style="width:100%;margin-top:15px" data-add="${p.id}" id="modalAdd">＋ Add to cart</button></div>`;
  document.getElementById("productModal").classList.add("show");document.body.style.overflow="hidden";
 }
 function setCustomerGallery(index){
@@ -111,12 +164,62 @@ document.getElementById("modalContent").addEventListener("click",e=>{
 function closeProduct(){document.getElementById("productModal").classList.remove("show");if(!drawer.classList.contains("open"))document.body.style.overflow=""}
 document.getElementById("modalClose").addEventListener("click",closeProduct);
 document.getElementById("productModal").addEventListener("click",e=>{if(e.target.id==="productModal")closeProduct()});
-document.getElementById("modalContent").addEventListener("click",e=>{if(e.target.closest("#modalAdd")){closeProduct()}});
+document.getElementById("modalContent").addEventListener("click",e=>{
+
+const sizeBtn=e.target.closest(".size-btn");
+
+if(sizeBtn){
+
+document.querySelectorAll(".size-btn")
+.forEach(btn=>btn.classList.remove("active"));
+
+sizeBtn.classList.add("active");
+
+selectedProductSize=sizeBtn.dataset.size;
+
+return;
+}
+
+if(e.target.closest("#modalAdd")){
+
+const productId=e.target.dataset.add;
+const product=getProduct(productId);
+
+if(product.category==="Clothing"){
+
+if(!selectedProductSize){
+
+alert("Please select a size");
+return;
+}
+
+addToCart(productId,selectedProductSize);
+
+}else{
+
+addToCart(productId);
+
+}
+
+selectedProductSize="";
+
+closeProduct();
+
+}
+
+});
 function openCheckout(){if(!cart.length){alert("Your cart is empty. Add a product first.");return}if(!document.getElementById("deliveryArea")?.value){alert("Please select your delivery area first.");document.getElementById("deliveryArea")?.focus();return}closePanels();document.getElementById("checkoutModal").classList.add("show");document.body.style.overflow="hidden"}
 document.getElementById("checkoutButton").addEventListener("click",openCheckout);
 document.getElementById("checkoutClose").addEventListener("click",()=>{document.getElementById("checkoutModal").classList.remove("show");document.body.style.overflow=""});
 document.getElementById("checkoutModal").addEventListener("click",e=>{if(e.target.id==="checkoutModal"){e.currentTarget.classList.remove("show");document.body.style.overflow=""}});
-document.getElementById("checkoutForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length)return;const area=document.getElementById("deliveryArea")?.value||"";if(!area){alert("Please select your delivery area in the cart.");document.getElementById("checkoutModal").classList.remove("show");document.body.style.overflow="";openCart();return}const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim();const list=cart.map(p=>`- ${p.name} × ${p.qty} — ${money(p.price*p.qty)}`).join("\\n");const subtotal=getCartSubtotal(),delivery=getDeliveryCharge(),total=subtotal+delivery;const areaLabel=area==="inside"?"Inside Dhaka":"Outside Dhaka";const message=`Hello Trendy-Shop,\\n\\nI want to place an order:\\n\\nProduct List:\\n${list}\\n\\nSubtotal: ${money(subtotal)}\\nDelivery Area: ${areaLabel}\\nDelivery Charge: ${money(delivery)}\\nTotal Cost: ${money(total)}\\n\\nCustomer Name: ${name}\\nMobile: ${phone}\\nDelivery Address: ${address}\\n\\nPlease confirm my order.`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank","noopener");document.getElementById("checkoutModal").classList.remove("show");document.body.style.overflow=""});
+document.getElementById("checkoutForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length)return;const area=document.getElementById("deliveryArea")?.value||"";if(!area){alert("Please select your delivery area in the cart.");document.getElementById("checkoutModal").classList.remove("show");document.body.style.overflow="";openCart();return}const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim();const list=cart.map(p=>
+
+`- ${p.name}
+${p.size ? `Size: ${p.size}` : ""}
+Qty: ${p.qty}
+Amount: ${money(p.price*p.qty)}`
+
+).join("\n\n");const subtotal=getCartSubtotal(),delivery=getDeliveryCharge(),total=subtotal+delivery;const areaLabel=area==="inside"?"Inside Dhaka":"Outside Dhaka";const message=`Hello Trendy-Shop,\\n\\nI want to place an order:\\n\\nProduct List:\\n${list}\\n\\nSubtotal: ${money(subtotal)}\\nDelivery Area: ${areaLabel}\\nDelivery Charge: ${money(delivery)}\\nTotal Cost: ${money(total)}\\n\\nCustomer Name: ${name}\\nMobile: ${phone}\\nDelivery Address: ${address}\\n\\nPlease confirm my order.`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank","noopener");document.getElementById("checkoutModal").classList.remove("show");document.body.style.overflow=""});
 document.getElementById("whatsappHelp").addEventListener("click",()=>window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Trendy-Shop, I need some help.")}`,"_blank","noopener"));
 
 document.querySelectorAll(".faq-q").forEach(q=>q.addEventListener("click",()=>{const item=q.parentElement;item.classList.toggle("open");q.querySelector("span").textContent=item.classList.contains("open")?"−":"＋"}));
