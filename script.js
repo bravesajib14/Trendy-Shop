@@ -1,17 +1,9 @@
 const WHATSAPP_NUMBER = "8801741532414";
 const products = [
-{id:1,name:"Amave Brand Article-Unstitched Replica",category:"Clothing",price:5520,oldPrice:6000,discount:8,desc:"A comfortable with an easy flattering fit.",image:"https://via.placeholder.com/640x640/F5E3D8/553A2C?text=Unstitched+Replica",flash:true,new:true},
-{
-id:1,
-name:"Amave Brand Article-Unstitched Replica",
-category:"Clothing",
-sizes:["36","38","40","42","44","46"],
-price:5520,
-...
-}  
-{id:2,name:"Everyday Casual T-Shirt",category:"Clothing",price:450,oldPrice:600,discount:25,desc:"Soft-touch casual tee for relaxed everyday styling.",image:"https://via.placeholder.com/640x640/E6EAF0/39465A?text=Casual+T-Shirt",flash:true,new:false},
-{id:3,name:"Women's Elegant Handbag",category:"Clothing",price:1290,oldPrice:1690,discount:24,desc:"A versatile handbag designed to complement daily outfits.",image:"https://via.placeholder.com/640x640/EADFD6/614B3E?text=Elegant+Handbag",flash:false,new:true},
-{id:4,name:"Comfort Fit Sneakers",category:"Clothing",price:1550,oldPrice:1990,discount:22,desc:"Everyday sneakers with a clean look and comfortable feel.",image:"https://via.placeholder.com/640x640/E9ECEF/3B4650?text=Comfort+Sneakers",flash:true,new:true},
+{id:1,name:"Amave Brand Article-Unstitched Replica",category:"Clothing",sizes:["36","38","40","42","44","46"],price:5520,oldPrice:6000,discount:8,desc:"A comfortable with an easy flattering fit.",image:"https://via.placeholder.com/640x640/F5E3D8/553A2C?text=Unstitched+Replica",flash:true,new:true},
+{id:2,name:"Everyday Casual T-Shirt",category:"Clothing",sizes:["36","38","40","42","44","46"],price:450,oldPrice:600,discount:25,desc:"Soft-touch casual tee for relaxed everyday styling.",image:"https://via.placeholder.com/640x640/E6EAF0/39465A?text=Casual+T-Shirt",flash:true,new:false},
+{id:3,name:"Women's Elegant Handbag",category:"Clothing",sizes:["36","38","40","42","44","46"],price:1290,oldPrice:1690,discount:24,desc:"A versatile handbag designed to complement daily outfits.",image:"https://via.placeholder.com/640x640/EADFD6/614B3E?text=Elegant+Handbag",flash:false,new:true},
+{id:4,name:"Comfort Fit Sneakers",category:"Clothing",sizes:["36","38","40","42","44","46"],price:1550,oldPrice:1990,discount:22,desc:"Everyday sneakers with a clean look and comfortable feel.",image:"https://via.placeholder.com/640x640/E9ECEF/3B4650?text=Comfort+Sneakers",flash:true,new:true},
 {id:5,name:"Hydrating Face Moisturizer",category:"Cosmetics",price:620,oldPrice:780,discount:21,desc:"A lightweight daily moisturizer for a soft, hydrated feel.",image:"https://via.placeholder.com/640x640/F7E6E8/81515C?text=Face+Moisturizer",flash:true,new:false},
 {id:6,name:"Matte Finish Lipstick",category:"Cosmetics",price:390,oldPrice:520,discount:25,desc:"A richly coloured lipstick with a smooth matte finish.",image:"https://via.placeholder.com/640x640/F1D5D5/8A3947?text=Matte+Lipstick",flash:false,new:true},
 {id:7,name:"Daily Glow Sunscreen",category:"Cosmetics",price:750,oldPrice:950,discount:21,desc:"Light-feel daily sun care for your outdoor routine.",image:"https://via.placeholder.com/640x640/F8E9C9/80622B?text=Daily+Sunscreen",flash:true,new:true},
