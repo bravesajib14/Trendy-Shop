@@ -239,10 +239,8 @@ footer > .container {
 .admin-gallery-thumb img { width:100%; height:100%; object-fit:cover; border-radius:7px; border:1px solid #e5e7eb; }
 .admin-gallery-thumb span { position:absolute; right:4px; bottom:4px; padding:2px 6px; border-radius:10px; color:white; background:rgba(0,0,0,.65); font-size:10px; }
 @media(max-width:700px) { .modal-gallery > img { height:min(42vh,360px); } .gallery-thumb { flex-basis:54px; width:54px; height:54px; } }
-/* ==========================
-   PRODUCT SIZE SELECTOR
-========================== */
-
+ 
+/* PRODUCT SIZE SELECTOR */
 .size-section{
     margin-top:20px;
 }
