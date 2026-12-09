@@ -89,7 +89,7 @@ Size: ${p.size}
 }
 document.getElementById("deliveryArea")?.addEventListener("change",updateCartTotals);
 
-document.addEventListener("click",e=>{const add=e.target.closest("[data-add]");if(add){addToCart(add.dataset.add);return}const view=e.target.closest("[data-view]");if(view){showProduct(view.dataset.view);return}const qty=e.target.closest("[data-qty]");if(qty){const p=cart.find(x=>x.id===Number(qty.dataset.qty));if(p){p.qty+=Number(qty.dataset.change);if(p.qty<=0)cart=cart.filter(x=>x.id!==p.id);updateCart()}return}const rem=e.target.closest("[data-remove]");if(rem){cart=cart.filter(x=>x.id!==Number(rem.dataset.remove));updateCart()}});
+document.addEventListener("click",e=>{const add=e.target.closest("[data-add]");if(add){if(add.id==="modalAdd")return;addToCart(add.dataset.add);return}const view=e.target.closest("[data-view]");if(view){showProduct(view.dataset.view);return}const qty=e.target.closest("[data-qty]");if(qty){const p=cart.find(x=>x.id===Number(qty.dataset.qty));if(p){p.qty+=Number(qty.dataset.change);if(p.qty<=0)cart=cart.filter(x=>x.id!==p.id);updateCart()}return}const rem=e.target.closest("[data-remove]");if(rem){cart=cart.filter(x=>x.id!==Number(rem.dataset.remove));updateCart()}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".product-image[data-view]")){e.preventDefault();showProduct(e.target.dataset.view)}});
 const overlay=document.getElementById("overlay"),drawer=document.getElementById("cartDrawer");
 function openCart(){overlay.classList.add("show");drawer.classList.add("open");document.body.style.overflow="hidden"}
@@ -98,6 +98,8 @@ document.getElementById("cartOpen").addEventListener("click",openCart);document.
 let activeGalleryIndex = 0;
 function showProduct(id){
  const p=getProduct(id); if(!p)return;
+ // Start each product with no size selected.
+ selectedProductSize="";
  const imgs=(p.images&&p.images.length?p.images:[p.image]).filter(Boolean);
  activeGalleryIndex=0;
  document.getElementById("modalContent").innerHTML=`
@@ -107,7 +109,7 @@ function showProduct(id){
    <div class="gallery-thumbs">${imgs.map((url,i)=>`<button type="button" class="gallery-thumb ${i===0?'active':''}" data-gallery-index="${i}" aria-label="Show photo ${i+1}"><img src="${url}" alt=""></button>`).join("")}</div>
  </div>
  <div class="modal-details"><span class="eyebrow">${p.category} · ${imgs.length} photo${imgs.length===1?'':'s'}</span><h2>${p.name}</h2><p>${p.desc}</p><div class="price-row"><span class="price">${money(p.price)}</span><span class="old-price">${money(p.oldPrice)}</span><span class="discount" style="position:static">-${p.discount}%</span></div><p style="margin-top:18px">Sample demo listing. Product availability, specifications and final price should be confirmed before purchase.</p>${p.category==="Clothing" ? `<div class="size-section"><div class="size-title">Choose Size</div>
-<div class="size-options">${(p.sizes || []).map(size => `<buttontype="button"class="size-btn"data-size="${size}">${size}</button>`).join("")}</div></div>` : ""}<button class="btn btn-primary" style="width:100%;margin-top:15px" data-add="${p.id}" id="modalAdd">＋ Add to cart</button></div>`;
+<div class="size-options">${(p.sizes || []).map(size => `<button type="button" class="size-btn" data-size="${size}" aria-pressed="false">${size}</button>`).join("")}</div></div>` : ""}<button class="btn btn-primary" style="width:100%;margin-top:15px" data-add="${p.id}" id="modalAdd">＋ Add to cart</button></div>`;
  document.getElementById("productModal").classList.add("show");document.body.style.overflow="hidden";
 }
 function setCustomerGallery(index){
@@ -126,9 +128,35 @@ document.getElementById("modalContent").addEventListener("click",e=>{
 function closeProduct(){document.getElementById("productModal").classList.remove("show");if(!drawer.classList.contains("open"))document.body.style.overflow=""}
 document.getElementById("modalClose").addEventListener("click",closeProduct);
 document.getElementById("productModal").addEventListener("click",e=>{if(e.target.id==="productModal")closeProduct()});
-document.getElementById("modalContent").addEventListener("click",e=>{const sizeBtn =e.target.closest(".size-btn");if(sizeBtn){document.querySelectorAll(".size-btn").forEach(btn=>btn.classList.remove("active"));sizeBtn.classList.add("active");selectedProductSize =sizeBtn.dataset.size;return;}if(e.target.closest("#modalAdd")){const productId =e.target.dataset.add;
-const product =getProduct(productId);if(product.category==="Clothing"){if(!selectedProductSize){
-alert("Please select a size");return;}addToCart(productId,selectedProductSize);}else{addToCart(productId);}selectedProductSize="";closeProduct();}
+document.getElementById("modalContent").addEventListener("click",e=>{
+ const sizeBtn=e.target.closest(".size-btn");
+ if(sizeBtn){
+   document.querySelectorAll(".size-btn").forEach(btn=>{
+     btn.classList.remove("active");
+     btn.setAttribute("aria-pressed","false");
+   });
+   sizeBtn.classList.add("active");
+   sizeBtn.setAttribute("aria-pressed","true");
+   selectedProductSize=sizeBtn.dataset.size;
+   return;
+ }
+ const addButton=e.target.closest("#modalAdd");
+ if(addButton){
+   const productId=addButton.dataset.add;
+   const product=getProduct(productId);
+   if(!product)return;
+   if(product.category==="Clothing"){
+     if(!selectedProductSize){
+       alert("Please select a size");
+       return;
+     }
+     addToCart(productId,selectedProductSize);
+   }else{
+     addToCart(productId);
+   }
+   selectedProductSize="";
+   closeProduct();
+ }
 });
 function openCheckout(){if(!cart.length){alert("Your cart is empty. Add a product first.");return}if(!document.getElementById("deliveryArea")?.value){alert("Please select your delivery area first.");document.getElementById("deliveryArea")?.focus();return}closePanels();document.getElementById("checkoutModal").classList.add("show");document.body.style.overflow="hidden"}
 document.getElementById("checkoutButton").addEventListener("click",openCheckout);
