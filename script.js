@@ -126,49 +126,9 @@ document.getElementById("modalContent").addEventListener("click",e=>{
 function closeProduct(){document.getElementById("productModal").classList.remove("show");if(!drawer.classList.contains("open"))document.body.style.overflow=""}
 document.getElementById("modalClose").addEventListener("click",closeProduct);
 document.getElementById("productModal").addEventListener("click",e=>{if(e.target.id==="productModal")closeProduct()});
-document.getElementById("modalContent").addEventListener("click",e=>{
-
-const sizeBtn=e.target.closest(".size-btn");
-
-if(sizeBtn){
-
-document.querySelectorAll(".size-btn")
-.forEach(btn=>btn.classList.remove("active"));
-
-sizeBtn.classList.add("active");
-
-selectedProductSize=sizeBtn.dataset.size;
-
-return;
-}
-
-if(e.target.closest("#modalAdd")){
-
-const productId=e.target.dataset.add;
-const product=getProduct(productId);
-
-if(product.category==="Clothing"){
-
-if(!selectedProductSize){
-
-alert("Please select a size");
-return;
-}
-
-addToCart(productId,selectedProductSize);
-
-}else{
-
-addToCart(productId);
-
-}
-
-selectedProductSize="";
-
-closeProduct();
-
-}
-
+document.getElementById("modalContent").addEventListener("click",e=>{const sizeBtn =e.target.closest(".size-btn");if(sizeBtn){document.querySelectorAll(".size-btn").forEach(btn=>btn.classList.remove("active"));sizeBtn.classList.add("active");selectedProductSize =sizeBtn.dataset.size;return;}if(e.target.closest("#modalAdd")){const productId =e.target.dataset.add;
+const product =getProduct(productId);if(product.category==="Clothing"){if(!selectedProductSize){
+alert("Please select a size");return;}addToCart(productId,selectedProductSize);}else{addToCart(productId);}selectedProductSize="";closeProduct();}
 });
 function openCheckout(){if(!cart.length){alert("Your cart is empty. Add a product first.");return}if(!document.getElementById("deliveryArea")?.value){alert("Please select your delivery area first.");document.getElementById("deliveryArea")?.focus();return}closePanels();document.getElementById("checkoutModal").classList.add("show");document.body.style.overflow="hidden"}
 document.getElementById("checkoutButton").addEventListener("click",openCheckout);
